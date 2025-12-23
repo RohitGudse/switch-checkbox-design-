@@ -1,0 +1,86 @@
+/* ================= PAGE CENTER ================= */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6fb;
+  transition: background 0.6s ease;
+  font-family: Arial, sans-serif;
+}
+
+/* DARK MODE BACKGROUND */
+body.dark-mode {
+  background: radial-gradient(circle at top, #1e1e2f, #0b0b16);
+}
+
+/* ================= SWITCH ================= */
+.switch {
+  font-size: 18px;
+  position: relative;
+  display: inline-block;
+  width: 3.8em;
+  height: 2.1em;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Hide checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Slider */
+.slider {
+  --background: #28096b;
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--background);
+  transition: all 0.5s ease;
+  border-radius: 30px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* Knob */
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 1.5em;
+  width: 1.5em;
+  border-radius: 50%;
+  left: 10%;
+  bottom: 15%;
+  background: var(--background);
+  box-shadow: inset 8px -4px 0px 0px #fff000;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* Hover glow */
+.slider:hover {
+  box-shadow: 0 0 18px rgba(120, 100, 255, 0.9);
+}
+
+/* CHECKED STATE */
+input:checked + .slider {
+  background-color: #522ba7;
+}
+
+input:checked + .slider:before {
+  transform: translateX(120%) rotate(360deg);
+  box-shadow: inset 15px -4px 0px 15px #fff000;
+}
+
+/* ================= ENTRY ANIMATION ================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
